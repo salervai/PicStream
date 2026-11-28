@@ -1,0 +1,820 @@
+<!DOCTYPE html>
+<html lang="bn" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f5f7fb">
+<title>PicStream - Live TV, Video Hub & Streaming</title>
+<meta name="description" content="PicStream-এ লাইভ টিভি, স্পোর্টস, সংবাদ, মুভি, নাটক, সিরিজ ও বিনোদন উপভোগ করুন। Watch live TV and videos online.">
+<meta name="keywords" content="PicStream, Live TV, Live TV Bangladesh, TV Streaming, Live Sports, Live News, Online TV, Movie, Drama, Series, Video Hub">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website">
+<meta property="og:title" content="PicStream - Live TV & Video Hub">
+<meta property="og:description" content="Watch live TV, movies, drama and series with PicStream.">
+<meta property="og:site_name" content="PicStream">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebSite","name":"PicStream","description":"Live TV, movies, drama and series streaming platform."}
+</script>
+<script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&family=Roboto:wght@400;500;700&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap');
+:root{--bg:#f5f7fb;--surface:#fff;--card:#fff;--text:#172033;--muted:#718096;--line:#e7ebf2;--primary:#e63746;--primary2:#ff6b62;--shadow:0 6px 22px rgba(20,35,65,.06);--nav:rgba(255,255,255,.94);--font:'Hind Siliguri',sans-serif}
+[data-theme=dark]{--bg:#090e19;--surface:#111a2a;--card:#172235;--text:#f1f5fb;--muted:#9aa9bd;--line:#27354b;--primary:#ff4c59;--primary2:#ff806d;--shadow:0 6px 22px rgba(0,0,0,.2);--nav:rgba(13,20,33,.96)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--font);background:var(--bg);color:var(--text);transition:.25s;min-width:280px}
+button,input,select,textarea{font:inherit}button{cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
+.topbar{height:64px;background:var(--nav);backdrop-filter:blur(14px);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:40}
+.nav-inner{max-width:1500px;height:100%;margin:auto;padding:0 3%;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;align-items:center;gap:9px;font-family:Outfit,sans-serif;font-weight:800;font-size:23px;color:var(--text);cursor:pointer;white-space:nowrap}
+.brand-icon{width:38px;height:38px;flex-shrink:0;border-radius:12px;background:linear-gradient(135deg,var(--primary),var(--primary2));display:grid;place-items:center;color:white;font-size:20px}
+.brand b{color:var(--primary)}.tagline{font-family:var(--font);font-size:11px;color:var(--muted);font-weight:500;display:block;line-height:1.2}
+.nav-actions{display:flex;align-items:center;gap:8px}
+.icon-btn{border:1px solid var(--line);background:var(--surface);color:var(--text);padding:8px 11px;border-radius:10px;font-weight:600;position:relative}
+.icon-btn:hover{border-color:var(--primary);color:var(--primary)}
+.count-dot{position:absolute;top:-5px;right:-5px;background:var(--primary);color:#fff;border-radius:20px;min-width:17px;height:17px;display:grid;place-items:center;font:700 10px Outfit;padding:0 4px}
+.container{width:100%;max-width:1500px;margin:auto;padding:15px 3% 35px}
+.section-title{font-size:19px;font-weight:700;margin:17px 0 9px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.section-title small{font-size:12px;color:var(--muted);font-weight:400;white-space:nowrap}
+/* HERO */
+.hero{position:relative;border-radius:17px;overflow:hidden;background:#111c32;min-height:165px;color:white;box-shadow:var(--shadow);touch-action:pan-y;user-select:none}
+.hero-track{display:flex;transition:transform .5s ease;height:100%}
+.hero-slide{flex:0 0 100%;min-height:165px;padding:53px 32px 23px;display:flex;align-items:center;justify-content:space-between;gap:15px;position:relative;overflow:hidden;cursor:pointer;background:linear-gradient(110deg,#111c32,#17446b)}
+.hero-slide:nth-child(2){background:linear-gradient(110deg,#321b36,#87384c)}.hero-slide:nth-child(3){background:linear-gradient(110deg,#172c29,#16786c)}.hero-slide:nth-child(4){background:linear-gradient(110deg,#282044,#564b9a)}
+.hero-slide:after{content:"";position:absolute;width:280px;height:280px;border-radius:50%;right:8%;top:-100px;background:rgba(255,255,255,.08)}
+.hero-search-wrap{position:absolute;top:9px;left:50%;transform:translateX(-50%);width:min(520px,calc(100% - 34px));z-index:10}
+.hero-search{width:100%;height:37px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.15);backdrop-filter:blur(12px);border-radius:30px;padding:0 17px;color:#fff;outline:none;font-size:14px;text-align:center;box-shadow:0 4px 15px #0002}
+.hero-search::placeholder{color:#fff;animation:placeholderColor 5s linear infinite;text-align:center}
+@keyframes placeholderColor{0%{color:#fff}25%{color:#ffe18a}50%{color:#9fffe0}75%{color:#ffc0e8}100%{color:#fff}}
+.hero-search:focus{border-color:#fff;background:rgba(255,255,255,.23)}
+.hero-copy{position:relative;z-index:2;max-width:70%}
+.live-pill{display:inline-block;background:#f12e45;color:#fff;border-radius:30px;padding:3px 10px;font-size:11px;font-weight:700;margin-bottom:8px}
+.hero h2{font-family:Outfit,var(--font);font-size:clamp(21px,3.5vw,34px);line-height:1.2;margin-bottom:6px}
+.hero p{color:#d3dfed;font-size:13px}.watch-btn{margin-top:11px;border:0;background:white;color:#142038;padding:8px 17px;border-radius:30px;font-weight:700;font-size:13px}
+.hero-art{font-size:clamp(58px,10vw,100px);position:relative;z-index:2;filter:drop-shadow(0 8px 15px #0005)}
+.hero-dots{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);display:flex;gap:7px;z-index:5}
+.hero-dot{width:7px;height:7px;border-radius:10px;background:#ffffff70;border:0}.hero-dot.active{width:21px;background:white}
+/* SHORTCUTS */
+.shortcut-strip{display:flex;gap:9px;overflow-x:auto;padding:8px 1px 5px;scrollbar-width:none;scroll-behavior:smooth}
+.shortcut-strip::-webkit-scrollbar{display:none}
+.shortcut{flex:0 0 calc((100% - 36px)/5);min-width:0;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--text);padding:10px 4px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:4px;transition:.2s}
+.shortcut .shortcut-icon{font-size:22px}.shortcut span:last-child{font-size:11px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.shortcut.active{background:var(--primary);color:white;border-color:var(--primary)}
+@media(min-width:1000px){.shortcut-strip{display:grid;grid-template-columns:repeat(8,minmax(0,1fr))}.shortcut{width:100%}}
+/* HUBS */
+.tv-hub{margin-top:8px}
+.tv-slider{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 10px)/2);gap:10px;width:100%;overflow-x:auto;overflow-y:hidden;padding:1px 1px 9px;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+.tv-slider::-webkit-scrollbar{display:none}
+.tv-card{min-width:0;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;cursor:pointer;transition:.2s;scroll-snap-align:start}
+.tv-card:hover{transform:translateY(-2px);border-color:var(--primary)}
+.tv-thumb{height:clamp(85px,11vw,140px);display:grid;place-items:center;position:relative;background:linear-gradient(135deg,#172e50,#24628c);font-size:clamp(30px,4vw,48px);color:white}
+.tv-card:nth-child(3n+2) .tv-thumb{background:linear-gradient(135deg,#452b55,#a04e69)}.tv-card:nth-child(3n) .tv-thumb{background:linear-gradient(135deg,#18453d,#269a7e)}
+.tv-live{position:absolute;top:7px;left:7px;background:#ee3348;color:white;border-radius:5px;font:700 9px Outfit;padding:3px 6px}
+.tv-hd{position:absolute;top:7px;right:7px;background:#ffffffd9;color:#172033;border-radius:5px;font:700 9px Outfit;padding:3px 5px}
+.tv-info{padding:8px 9px}.tv-name{font-size:clamp(12px,1.2vw,14px);font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tv-cat{font:10px Outfit;color:var(--muted);margin-top:2px}
+.play-now{display:block;width:100%;margin-top:7px;padding:6px;border:0;border-radius:7px;background:var(--bg);color:var(--primary);font-weight:700;font-size:12px}
+.empty-results{grid-column:1/-1;padding:20px;text-align:center;color:var(--muted);background:var(--surface);border:1px dashed var(--line);border-radius:12px;font-size:13px}
+@media(min-width:700px){.tv-slider{grid-auto-columns:calc((100% - 20px)/3)}}
+@media(min-width:1100px){.tv-slider{grid-auto-columns:calc((100% - 50px)/6)}}
+/* HUB AD */
+.hub-ad{display:none;width:100%;min-height:55px;margin:3px 0 12px;padding:7px;border:1px dashed var(--line);border-radius:9px;background:var(--surface);overflow:hidden;text-align:center;align-items:center;justify-content:center}
+.hub-ad.active{display:flex}.hub-ad img{max-width:100%;max-height:100px;object-fit:contain}.hub-ad iframe{max-width:100%;border:0}
+/* PLAYER */
+.player-section{display:none;margin:15px 0;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:11px;box-shadow:var(--shadow)}
+.player-section.open{display:block}
+.player-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:9px;gap:10px}
+.player-head h3{font-size:16px}.player-head-actions{display:flex;gap:5px;align-items:center}
+.close-player,.mini-btn{border:0;background:var(--bg);color:var(--text);padding:6px 10px;border-radius:8px}
+.player-tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 9px}
+.player-tools label{font-size:12px;color:var(--muted)}
+.player-tools select{border:1px solid var(--line);background:var(--bg);color:var(--text);border-radius:8px;padding:6px 8px;font-size:12px}
+.quality-note{font-size:11px;color:var(--muted)}
+.video-wrap{background:#000;aspect-ratio:16/9;width:100%;border-radius:10px;overflow:hidden;position:relative}
+video{width:100%;height:100%;display:block;background:#000;object-fit:contain}
+.player-note{font-size:12px;color:var(--muted);margin-top:8px}
+.player-ad-slot{width:100%;min-height:62px;margin:8px 0;display:flex;align-items:center;justify-content:center;overflow:hidden;border:1px dashed var(--line);border-radius:9px;background:var(--bg);padding:6px;text-align:center}
+.player-ad-slot img{max-width:100%;max-height:90px;object-fit:contain;display:block}.player-ad-slot a{display:block}
+.ad-placeholder{font-size:11px;color:var(--muted)}
+/* FLOATING PLAYER */
+.player-section.floating{position:fixed;z-index:85;right:14px;bottom:calc(74px + env(safe-area-inset-bottom));width:min(390px,calc(100vw - 24px));margin:0;padding:8px;border-radius:13px;box-shadow:0 10px 35px #0005;max-height:80vh;overflow:auto}
+.player-section.floating .player-ad-slot{display:none}
+.player-section.floating .player-head{cursor:move;touch-action:none}
+.player-section.floating .video-wrap{border-radius:8px}
+.player-section.floating.small{width:min(260px,calc(100vw - 24px))}
+.player-section.floating.large{width:min(560px,calc(100vw - 24px))}
+.player-section.floating .player-note{display:none}
+.player-section.floating .player-tools{margin-bottom:5px}
+.player-section.floating .player-head h3{font-size:13px}
+.player-section.floating .player-tools label,.player-section.floating .quality-note{display:none}
+.player-section.floating .player-tools select{font-size:10px;padding:4px}
+.player-section.floating .close-player,.player-section.floating .mini-btn{padding:4px 7px;font-size:11px}
+.upgrade-hint{display:none;color:#ffdc76;background:#262626;border-radius:7px;padding:5px 8px;font-size:11px;margin-top:6px;text-align:center}
+.upgrade-hint.show{display:block}
+/* VIDEO HUB */
+.video-filter{display:flex;gap:8px;overflow:auto;margin:10px 0 14px;scrollbar-width:none}
+.video-filter button{white-space:nowrap;border:1px solid var(--line);background:var(--surface);color:var(--text);border-radius:30px;padding:8px 17px;font-size:13px;font-weight:700}
+.video-filter button.active{background:var(--primary);color:white;border-color:var(--primary)}
+.video-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.video-card{background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden;cursor:pointer}
+.video-poster{height:125px;background:linear-gradient(135deg,#182e50,#7a3657);display:grid;place-items:center;color:white;font-size:42px;position:relative}
+.video-poster small{position:absolute;bottom:7px;right:7px;background:#0009;color:white;padding:3px 6px;border-radius:5px;font:10px Outfit}
+.video-info{padding:9px}.video-info strong{font-size:13px;display:block}.video-info small{font-size:11px;color:var(--muted)}
+@media(min-width:700px){.video-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.video-poster{height:160px}}
+@media(min-width:1100px){.video-grid{grid-template-columns:repeat(5,minmax(0,1fr))}}
+/* PACKAGE / PROFILE */
+.package-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:11px}
+.package{background:var(--surface);border:1px solid var(--line);border-radius:13px;padding:15px;text-align:center}
+.package h3{font-size:16px}.price{font:800 25px Outfit;color:var(--primary);margin:8px}.package p{font-size:12px;color:var(--muted);margin:4px}
+.primary-btn{background:var(--primary);color:#fff;border:0;border-radius:9px;padding:9px 15px;font-weight:700}.primary-btn:hover{filter:brightness(1.08)}
+.package .primary-btn{width:100%;margin-top:10px}
+.profile-cover{border-radius:15px;padding:20px;color:#fff;background:linear-gradient(120deg,#172d4d,#e63746);display:flex;align-items:center;gap:14px;margin-bottom:12px}
+.avatar{width:55px;height:55px;border-radius:50%;background:#ffffff25;border:2px solid #ffffff80;display:grid;place-items:center;font-size:27px}
+.profile-cover h2{font-size:19px}.profile-cover p{font-size:12px;color:#f2dfe2}
+.profile-menu-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.profile-option{border:1px solid var(--line);background:var(--surface);color:var(--text);border-radius:12px;padding:15px;text-align:left;min-height:88px}
+.profile-option .opt-icon{font-size:22px;display:block;margin-bottom:5px}.profile-option strong{font-size:13px}.profile-option small{display:block;font-size:11px;color:var(--muted);margin-top:2px}
+.balance-card{background:var(--surface);border:1px solid var(--line);border-radius:13px;padding:15px;margin-bottom:12px}
+.balance-card .balance{font:800 27px Outfit;color:var(--primary)}
+.setting-row{display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:1px solid var(--line);padding:12px 0;font-size:13px}
+.setting-row select,.setting-row input{max-width:160px;border:1px solid var(--line);border-radius:8px;padding:7px;background:var(--bg);color:var(--text)}
+/* SCHEDULE */
+.schedule-filters{display:flex;gap:8px;overflow:auto;margin:10px 0 14px}
+.filter-btn{flex:1;min-width:90px;border:1px solid var(--line);border-radius:9px;background:var(--surface);color:var(--text);padding:9px 12px;font-size:13px;font-weight:700}
+.filter-btn.active{background:var(--primary);border-color:var(--primary);color:#fff}
+.schedule-list{display:grid;gap:9px}
+.schedule-item{display:flex;align-items:center;gap:12px;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+.schedule-icon{width:43px;height:43px;flex-shrink:0;border-radius:10px;display:grid;place-items:center;background:var(--bg);font-size:23px}
+.schedule-info{flex:1;min-width:0}.schedule-info strong{display:block;font-size:14px}.schedule-info small{font-size:11px;color:var(--muted)}
+.schedule-time{font:700 12px Outfit;color:var(--primary);white-space:nowrap}.schedule-status{font-size:10px;color:var(--muted);margin-top:3px}
+.fav-btn{border:0;background:transparent;color:var(--muted);font-size:20px}.fav-btn.active{color:var(--primary)}
+.footer{text-align:center;border-top:1px solid var(--line);padding:17px 10px 22px;color:var(--muted);font-size:12px;margin-top:12px}
+.bottom-nav{display:none}
+/* MODALS */
+.modal{display:none;position:fixed;inset:0;background:#050b16c9;z-index:100;align-items:center;justify-content:center;padding:14px}
+.modal.open{display:flex}
+.modal-box{background:var(--surface);color:var(--text);width:min(490px,100%);border-radius:16px;padding:19px;box-shadow:var(--shadow);max-height:90vh;overflow:auto}
+.modal-box.wide{width:min(620px,100%)}
+.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:13px;gap:10px}
+.modal-close{border:0;background:var(--bg);color:var(--text);border-radius:8px;padding:6px 10px}
+.modal-text{font-size:13px;color:var(--muted);line-height:1.6}
+.modal-tabs{display:flex;gap:8px;margin-bottom:12px}
+.modal-tab{flex:1;border:1px solid var(--line);background:var(--bg);color:var(--text);border-radius:9px;padding:9px;font-size:13px;font-weight:700}
+.modal-tab.active{background:var(--primary);border-color:var(--primary);color:white}
+.notice-list{display:grid;gap:8px}
+.notice-item{padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);text-align:left;color:var(--text);width:100%}
+.notice-item strong{display:block;font-size:13px}.notice-item small{font-size:10px;color:var(--muted)}.notice-item p{font-size:12px;color:var(--muted);margin-top:4px}
+.detail-content{padding:13px;background:var(--bg);border:1px solid var(--line);border-radius:10px;font-size:13px;line-height:1.7}
+.menu-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.menu-tile{min-height:85px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--text);padding:13px;text-align:center}
+.menu-tile span{display:block;font-size:24px;margin-bottom:5px}.menu-tile strong{font-size:13px}
+.menu-tile:hover{border-color:var(--primary);color:var(--primary)}
+.ad-progress{height:7px;background:var(--line);border-radius:20px;overflow:hidden;margin:13px 0}
+.ad-progress span{display:block;height:100%;width:0;background:var(--primary);transition:.3s}
+.ad-demo{min-height:140px;background:linear-gradient(135deg,#182a46,#315c7c);color:white;border-radius:11px;display:grid;place-items:center;text-align:center;padding:18px}
+.ad-demo strong{font-size:21px}.ad-demo p{font-size:12px;color:#d7e4ef;margin-top:6px}
+.admin-field{display:block;width:100%;padding:9px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--text);margin:6px 0 10px}
+.admin-label{font-size:13px;font-weight:600}.admin-card{border:1px solid var(--line);border-radius:11px;padding:12px;margin:10px 0}
+.toast{position:fixed;bottom:80px;left:50%;transform:translateX(-50%);background:#172033;color:white;padding:9px 16px;border-radius:30px;z-index:200;display:none;font-size:13px;max-width:90%;text-align:center}
+.hidden{display:none!important}
+@media(max-width:700px){
+ .topbar{height:57px}.nav-inner{padding:0 9px}.brand{font-size:18px;gap:6px}.brand-icon{width:32px;height:32px;border-radius:10px}.tagline{font-size:9px}
+ .nav-actions{gap:4px}.icon-btn{padding:6px 7px;font-size:12px}
+ .container{padding:10px 11px 22px}.hero,.hero-slide{min-height:145px}.hero-slide{padding:50px 15px 20px}
+ .hero-search-wrap{top:8px;width:calc(100% - 22px)}.hero-search{height:34px;font-size:12px}
+ .hero-copy{max-width:75%}.hero h2{font-size:20px}.hero p{font-size:11px}.hero-art{font-size:51px}
+ .watch-btn{padding:7px 12px;font-size:11px;margin-top:9px}.section-title{font-size:16px;margin:13px 0 7px}.section-title small{font-size:10px}
+ .shortcut-strip{gap:7px}.shortcut{padding:8px 3px;flex-basis:calc((100% - 28px)/5)}.shortcut .shortcut-icon{font-size:19px}.shortcut span:last-child{font-size:10px}
+ .tv-slider{gap:8px;grid-auto-columns:calc((100% - 8px)/2)}.tv-thumb{height:clamp(82px,23vw,115px)}
+ .tv-info{padding:7px}.tv-name{font-size:12px}.tv-cat{font-size:9px}.play-now{font-size:11px;padding:6px}
+ .player-section{padding:8px;margin:12px 0}.player-ad-slot{min-height:55px;margin:6px 0}
+ .package-grid{grid-template-columns:1fr}
+ .bottom-nav{position:fixed;bottom:0;left:0;right:0;z-index:45;background:var(--nav);border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:7px 4px calc(7px + env(safe-area-inset-bottom))}
+ .bottom-nav button{border:0;background:none;color:var(--muted);font-size:10px;display:grid;gap:2px;justify-items:center}
+ .bottom-nav button span:first-child{font-size:18px}.bottom-nav button.active{color:var(--primary)}
+ .footer{padding-bottom:78px}
+ .player-section.floating{right:8px;bottom:calc(65px + env(safe-area-inset-bottom))}
+ .player-section.floating.large{width:calc(100vw - 16px)}
+}
+@media(max-width:360px){.brand{font-size:16px}.brand-icon{width:29px;height:29px}.nav-actions{gap:3px}.icon-btn{padding:5px 6px}.hero-art{font-size:44px}}
+</style>
+</head>
+<body>
+<header class="topbar">
+ <div class="nav-inner">
+  <div class="brand" onclick="goHome()" aria-label="PicStream Home">
+   <span class="brand-icon">▶</span>
+   <span><b>Pic</b>Stream<span class="tagline">লাইভ স্ট্রিম এখন হাতের মুঠোয়</span></span>
+  </div>
+  <div class="nav-actions">
+   <button class="icon-btn" onclick="openNotifications()" aria-label="Notifications">🔔<span class="count-dot" id="notificationCount">2</span></button>
+   <button class="icon-btn" onclick="toggleLanguage()" id="langBtn">EN</button>
+   <button class="icon-btn" onclick="openMenu()" aria-label="Menu">☰</button>
+  </div>
+ </div>
+</header>
+
+<main class="container">
+<!-- HOME -->
+<section id="homePage">
+ <section class="hero" id="hero">
+  <div class="hero-search-wrap"><input id="searchInput" class="hero-search" placeholder="⌕ চ্যানেল খুঁজুন..." aria-label="Search TV channels" oninput="searchChannels(this.value)" onclick="event.stopPropagation()"></div>
+  <div class="hero-track" id="heroTrack">
+   <article class="hero-slide" onclick="playChannel(0)"><div class="hero-copy"><span class="live-pill">● LIVE NOW</span><h2>Sports Live HD</h2><p>সরাসরি খেলা উপভোগ করুন</p><button class="watch-btn">▶ এখন দেখুন</button></div><div class="hero-art">⚽</div></article>
+   <article class="hero-slide" onclick="playChannel(7)"><div class="hero-copy"><span class="live-pill">● LIVE NOW</span><h2>World News</h2><p>সারাবিশ্বের সর্বশেষ সংবাদ</p><button class="watch-btn">▶ এখন দেখুন</button></div><div class="hero-art">🌍</div></article>
+   <article class="hero-slide" onclick="playChannel(12)"><div class="hero-copy"><span class="live-pill">● LIVE NOW</span><h2>Entertainment</h2><p>বিনোদন ও লাইভ অনুষ্ঠান</p><button class="watch-btn">▶ এখন দেখুন</button></div><div class="hero-art">🎬</div></article>
+   <article class="hero-slide" onclick="playChannel(15)"><div class="hero-copy"><span class="live-pill">● LIVE NOW</span><h2>Music Zone</h2><p>গান ও মিউজিক উপভোগ করুন</p><button class="watch-btn">▶ এখন দেখুন</button></div><div class="hero-art">🎵</div></article>
+  </div>
+  <div class="hero-dots" id="heroDots"></div>
+ </section>
+
+ <div class="shortcut-strip" id="shortcutStrip">
+  <button class="shortcut active" onclick="shortcutAction('all',this)"><span class="shortcut-icon">📺</span><span>সব চ্যানেল</span></button>
+  <button class="shortcut" onclick="shortcutAction('sports',this)"><span class="shortcut-icon">⚽</span><span>স্পোর্টস</span></button>
+  <button class="shortcut" onclick="shortcutAction('news',this)"><span class="shortcut-icon">📰</span><span>নিউজ</span></button>
+  <button class="shortcut" onclick="shortcutAction('entertainment',this)"><span class="shortcut-icon">🎬</span><span>বিনোদন</span></button>
+  <button class="shortcut" onclick="shortcutAction('music',this)"><span class="shortcut-icon">🎵</span><span>মিউজিক</span></button>
+  <button class="shortcut" onclick="showPage('schedule')"><span class="shortcut-icon">📅</span><span>সময়সূচি</span></button>
+  <button class="shortcut" onclick="showPage('video')"><span class="shortcut-icon">🎞️</span><span>ভিডিও হাব</span></button>
+  <button class="shortcut" onclick="openProfile()"><span class="shortcut-icon">👤</span><span>প্রোফাইল</span></button>
+ </div>
+
+ <!-- PLAYER: floating overlay when playing -->
+ <section class="player-section" id="playerSection">
+  <div class="player-head" id="playerDragHandle">
+   <h3 id="nowPlayingTitle">Now Playing</h3>
+   <div class="player-head-actions">
+    <button class="mini-btn" onclick="resizePlayer('small')" title="ছোট">－</button>
+    <button class="mini-btn" onclick="resizePlayer('normal')" title="মাঝারি">▣</button>
+    <button class="mini-btn" onclick="resizePlayer('large')" title="বড়">＋</button>
+    <button class="mini-btn" onclick="toggleFloating()" id="floatBtn" title="ফ্লোটিং">↗</button>
+    <button class="close-player" onclick="closePlayer()">✕</button>
+   </div>
+  </div>
+  <div class="player-tools">
+   <label for="qualitySelect">রেজুলেশন</label>
+   <select id="qualitySelect" onchange="changeQuality(this.value)">
+    <option value="auto">Auto</option>
+    <option value="480">480p</option>
+    <option value="720">720p HD</option>
+    <option value="1080">1080p Full HD</option>
+   </select>
+   <span class="quality-note" id="qualityNote">ফ্রি: সর্বোচ্চ 480p</span>
+  </div>
+  <div class="video-wrap"><video id="videoPlayer" controls playsinline autoplay></video></div>
+  <div class="upgrade-hint" id="upgradeHint">আরও ক্লিয়ার HD দেখতে প্রিমিয়াম আপগ্রেড করুন</div>
+  <div class="player-ad-slot" id="playerTopAd"><span class="ad-placeholder">Advertisement Space</span></div>
+  <div class="player-ad-slot" id="playerBottomAd"><span class="ad-placeholder">Advertisement Space</span></div>
+  <p class="player-note">স্ট্রিম চালু হতে কিছু সময় লাগতে পারে।</p>
+ </section>
+
+ <section class="tv-hub" id="hubPopular"><div class="section-title"><span>জনপ্রিয় চ্যানেল</span><small>আরও দেখতে ডানে-বামে টানুন</small></div><div class="tv-slider" id="popularGrid"></div><div class="hub-ad" id="adPopular"></div></section>
+ <section class="tv-hub" id="hubSports"><div class="section-title"><span>⚽ স্পোর্টস চ্যানেল</span></div><div class="tv-slider" id="sportsGrid"></div><div class="hub-ad" id="adSports"></div></section>
+ <section class="tv-hub" id="hubNews"><div class="section-title"><span>📰 নিউজ চ্যানেল</span></div><div class="tv-slider" id="newsGrid"></div><div class="hub-ad" id="adNews"></div></section>
+ <section class="tv-hub" id="hubEntertainment"><div class="section-title"><span>🎬 বিনোদন চ্যানেল</span></div><div class="tv-slider" id="entGrid"></div><div class="hub-ad" id="adEntertainment"></div></section>
+ <section class="tv-hub" id="hubMusic"><div class="section-title"><span>🎵 মিউজিক চ্যানেল</span></div><div class="tv-slider" id="musicGrid"></div><div class="hub-ad" id="adMusic"></div></section>
+</section>
+
+<!-- VIDEO HUB -->
+<section id="videoPage" class="hidden">
+ <div class="section-title"><span>🎞️ Video Hub</span><small>মুভি, নাটক ও সিরিজ</small></div>
+ <div class="video-filter">
+  <button class="active" onclick="filterVideos('all',this)">সব ভিডিও</button>
+  <button onclick="filterVideos('movie',this)">🎬 মুভি</button>
+  <button onclick="filterVideos('drama',this)">🎭 নাটক</button>
+  <button onclick="filterVideos('series',this)">📺 সিরিজ</button>
+ </div>
+ <div class="video-grid" id="videoGrid"></div>
+ <p class="player-note">এখানে ডেমো ভিডিও কনটেন্ট দেখানো হচ্ছে। নিজের বা লাইসেন্সপ্রাপ্ত ভিডিওর URL যুক্ত করুন।</p>
+</section>
+
+<!-- SCHEDULE -->
+<section id="schedulePage" class="hidden">
+ <div class="section-title"><span>টিভি সময়সূচি</span><small id="scheduleDate"></small></div>
+ <div class="schedule-filters">
+  <button class="filter-btn active" onclick="setScheduleFilter('live',this)">🔴 লাইভ</button>
+  <button class="filter-btn" onclick="setScheduleFilter('upcoming',this)">⏳ আপকামিং</button>
+  <button class="filter-btn" onclick="setScheduleFilter('favorite',this)">♥ ফেভারিট</button>
+ </div>
+ <div class="schedule-list" id="scheduleList"></div>
+ <p class="player-note">এখানে নমুনা সময়সূচি দেখানো হচ্ছে।</p>
+</section>
+
+<!-- FAVORITES -->
+<section id="favoritesPage" class="hidden">
+ <div class="section-title"><span>♥ আমার ফেভারিট চ্যানেল</span></div>
+ <div class="tv-slider" id="favoritesGrid"></div>
+</section>
+
+<!-- PROFILE -->
+<section id="profilePage" class="hidden">
+ <div class="section-title"><span>আমার প্রোফাইল</span></div>
+ <div class="profile-cover"><div class="avatar">👤</div><div><h2 id="profileName">PicStream User</h2><p id="profileEmail">guest@picstream.com</p></div></div>
+ <div class="balance-card"><small>মোট ব্যালেন্স</small><div class="balance">৳ <span id="userBalance">0.00</span></div><small>ডেমো ব্যালেন্স</small></div>
+ <div class="package" style="margin-bottom:12px;text-align:left">
+  <h3>👑 সাবস্ক্রাইবড প্যাকেজ</h3><p id="subscriptionStatus">Free User</p>
+  <button class="primary-btn" onclick="showPage('packages')">প্রিমিয়াম প্যাকেজ দেখুন</button>
+ </div>
+ <div class="profile-menu-grid">
+  <button class="profile-option" onclick="openProfileDetail('personal')"><span class="opt-icon">🪪</span><strong>ব্যক্তিগত তথ্য</strong><small>নাম ও ইমেইল</small></button>
+  <button class="profile-option" onclick="openProfileDetail('balance')"><span class="opt-icon">💰</span><strong>আমার ব্যালেন্স</strong><small>ব্যালেন্সের তথ্য</small></button>
+  <button class="profile-option" onclick="showPage('packages')"><span class="opt-icon">👑</span><strong>প্রিমিয়াম প্যাকেজ</strong><small>সাবস্ক্রিপশন কিনুন</small></button>
+  <button class="profile-option" onclick="openProfileDetail('refer')"><span class="opt-icon">🎁</span><strong>রেফার করুন</strong><small>বন্ধুকে আমন্ত্রণ</small></button>
+  <button class="profile-option" onclick="openSettings()"><span class="opt-icon">⚙️</span><strong>সেটিংস</strong><small>থিম ও ফন্ট</small></button>
+  <button class="profile-option" onclick="logoutUser()"><span class="opt-icon">🚪</span><strong>লগ আউট</strong><small>অ্যাকাউন্ট থেকে বের হন</small></button>
+ </div>
+</section>
+
+<!-- PREMIUM PACKAGES: accessible from profile -->
+<section id="packagesPage" class="hidden">
+ <div class="section-title"><span>👑 প্রিমিয়াম প্যাকেজ</span></div>
+ <div class="package-grid">
+  <div class="package"><h3>Weekly VIP</h3><div class="price">৳৬৯</div><p>৭ দিনের জন্য</p><p>✓ Ad Free</p><p>✓ HD / High Quality (যদি স্ট্রিমে থাকে)</p><button class="primary-btn" onclick="buyPackage('weekly',69)">Buy Package</button></div>
+  <div class="package"><h3>Monthly VIP</h3><div class="price">৳১৯৯</div><p>৩০ দিনের জন্য</p><p>✓ Ad Free</p><p>✓ HD / High Quality</p><button class="primary-btn" onclick="buyPackage('monthly',199)">Buy Package</button></div>
+  <div class="package"><h3>Yearly VIP</h3><div class="price">৳১৪৯৯</div><p>৩৬৫ দিনের জন্য</p><p>✓ Ad Free</p><p>✓ HD / High Quality</p><button class="primary-btn" onclick="buyPackage('yearly',1499)">Buy Package</button></div>
+ </div>
+ <p class="player-note">পেমেন্ট যাচাই ও অ্যাক্টিভেশন সার্ভার থেকে করতে হবে।</p>
+</section>
+
+<!-- ABOUT PAGE -->
+<section id="aboutPage" class="hidden">
+ <div class="section-title"><span>ℹ️ PicStream সম্পর্কে</span></div>
+ <div class="balance-card"><h3>Enjoy with PicStream</h3><p class="modal-text" style="margin-top:8px">PicStream একটি লাইভ টিভি ও ভিডিও স্ট্রিমিং ওয়েবসাইটের ডেমো ইন্টারফেস। এখানে লাইভ চ্যানেল, মুভি, নাটক ও সিরিজের বিভাগ রয়েছে।</p><p class="modal-text" style="margin-top:8px">শুধুমাত্র নিজের বা বিতরণের অনুমতি থাকা ভিডিও ও স্ট্রিম ব্যবহার করুন।</p></div>
+</section>
+</main>
+
+<footer class="footer">© 2026 PicStream. সর্বস্বত্ব সংরক্ষিত।<br>Enjoy with PicStream</footer>
+
+<nav class="bottom-nav">
+ <button class="active" onclick="showPage('home')"><span>⌂</span><span>হোম</span></button>
+ <button onclick="showPage('schedule')"><span>▦</span><span>সময়সূচি</span></button>
+ <button onclick="showPage('video')"><span>🎞</span><span>ভিডিও হাব</span></button>
+ <button onclick="openProfile()"><span>◉</span><span>প্রোফাইল</span></button>
+</nav>
+
+<!-- INBOX -->
+<div class="modal" id="notificationModal"><div class="modal-box">
+ <div class="modal-head"><h3>🔔 ইনবক্স</h3><button class="modal-close" onclick="closeModal('notificationModal')">✕</button></div>
+ <div class="modal-tabs"><button class="modal-tab active" id="noticeTab" onclick="switchInbox('notice',this)">নোটিফিকেশন</button><button class="modal-tab" id="messageTab" onclick="switchInbox('message',this)">মেসেজ</button></div>
+ <div id="inboxList" class="notice-list"></div>
+ <div id="inboxDetail" class="hidden"><button class="icon-btn" onclick="backToInbox()" style="margin-bottom:10px">← ফিরে যান</button><div class="detail-content" id="inboxDetailContent"></div></div>
+</div></div>
+
+<!-- HAMBURGER MENU -->
+<div class="modal" id="menuModal"><div class="modal-box">
+ <div class="modal-head"><h3>☰ মেইন মেনু</h3><button class="modal-close" onclick="closeModal('menuModal')">✕</button></div>
+ <div class="menu-grid">
+  <button class="menu-tile" onclick="menuGo('home')"><span>🏠</span><strong>হোম</strong></button>
+  <button class="menu-tile" onclick="menuGo('video')"><span>🎞️</span><strong>ভিডিও হাব</strong></button>
+  <button class="menu-tile" onclick="menuGo('schedule')"><span>📅</span><strong>সময়সূচি</strong></button>
+  <button class="menu-tile" onclick="menuGo('favorites')"><span>♥</span><strong>ফেভারিট</strong></button>
+  <button class="menu-tile" onclick="menuGo('profile')"><span>👤</span><strong>প্রোফাইল</strong></button>
+  <button class="menu-tile" onclick="menuGo('notifications')"><span>🔔</span><strong>নোটিফিকেশন</strong></button>
+  <button class="menu-tile" onclick="menuGo('settings')"><span>⚙️</span><strong>সেটিংস</strong></button>
+  <button class="menu-tile" onclick="menuGo('about')"><span>ℹ️</span><strong>আমাদের সম্পর্কে</strong></button>
+ </div>
+</div></div>
+
+<!-- PROFILE DETAIL -->
+<div class="modal" id="profileDetailModal"><div class="modal-box">
+ <div class="modal-head"><h3 id="profileDetailTitle">Profile</h3><button class="modal-close" onclick="closeModal('profileDetailModal')">✕</button></div>
+ <div id="profileDetailContent"></div>
+</div></div>
+
+<!-- SETTINGS -->
+<div class="modal" id="settingsModal"><div class="modal-box">
+ <div class="modal-head"><h3>সেটিংস</h3><button class="modal-close" onclick="closeModal('settingsModal')">✕</button></div>
+ <div class="setting-row"><span>থিম নির্বাচন</span><select id="themeSelect" onchange="changeThemeSetting(this.value)"><option value="device">Device Default</option><option value="light">Light</option><option value="dark">Dark</option></select></div>
+ <div class="setting-row"><span>ফন্ট নির্বাচন</span><select id="fontSelect" onchange="changeFont(this.value)"><option value="hind">Hind Siliguri</option><option value="outfit">Outfit</option><option value="roboto">Roboto</option><option value="noto">Noto Sans Bengali</option></select></div>
+ <p class="player-note">তোমার পছন্দ এই ডিভাইসে সংরক্ষিত হবে।</p>
+ <button class="primary-btn" onclick="closeModal('settingsModal')" style="width:100%;margin-top:12px">সম্পন্ন</button>
+</div></div>
+
+<!-- VIDEO DETAILS -->
+<div class="modal" id="videoDetailModal"><div class="modal-box">
+ <div class="modal-head"><h3 id="videoDetailTitle">ভিডিও</h3><button class="modal-close" onclick="closeModal('videoDetailModal')">✕</button></div>
+ <div id="videoDetailContent"></div>
+</div></div>
+
+<!-- AD UNLOCK -->
+<div class="modal" id="adModal"><div class="modal-box">
+ <div class="modal-head"><h3>📺 টিভি আনলক করুন</h3><button class="modal-close" onclick="closeAdModal()">✕</button></div>
+ <p id="adStepText">বিজ্ঞাপন ১ / ৩</p><div class="ad-progress"><span id="adProgress"></span></div>
+ <div class="ad-demo" id="adContent"><div><strong>PicStream Sponsor</strong><p>Advertisement content appears here</p></div></div>
+ <p class="player-note">এটি একটি ডেমো আনলক ধাপ।</p>
+ <button class="primary-btn" id="nextAdBtn" style="width:100%;margin-top:14px" onclick="completeAdStep()">পরবর্তী বিজ্ঞাপন</button>
+</div></div>
+
+<!-- ADMIN -->
+<div class="modal" id="adminModal"><div class="modal-box wide">
+ <div class="modal-head"><h3>⚙ PicStream Admin</h3><button class="modal-close" onclick="closeAdmin()">✕</button></div>
+ <p class="player-note">ডেমো Admin UI। বাস্তবে Firebase Authentication ও server-side permission লাগবে।</p>
+ <div class="admin-card"><h4>Player Top Advertisement</h4><label class="admin-label">Image URL</label><input class="admin-field" id="topAdImage" placeholder="https://example.com/ad.jpg"><label class="admin-label">Advertisement Link</label><input class="admin-field" id="topAdLink" placeholder="https://example.com"><button class="primary-btn" onclick="saveAdSlot('top')">Save Top Ad</button></div>
+ <div class="admin-card"><h4>Player Bottom Advertisement</h4><label class="admin-label">Image URL</label><input class="admin-field" id="bottomAdImage" placeholder="https://example.com/ad.jpg"><label class="admin-label">Advertisement Link</label><input class="admin-field" id="bottomAdLink" placeholder="https://example.com"><button class="primary-btn" onclick="saveAdSlot('bottom')">Save Bottom Ad</button></div>
+ <div class="admin-card"><h4>Hub Advertisement Slots</h4><p class="player-note">প্রতিটি হাবের জন্য HTML/Ad code বসাও। কোড খালি রাখলে স্লট লুকানো থাকবে।</p>
+  <label class="admin-label">Popular Hub Ad Code</label><textarea class="admin-field" id="hubAdPopular" rows="3" placeholder="Paste ad HTML code"></textarea>
+  <label class="admin-label">Sports Hub Ad Code</label><textarea class="admin-field" id="hubAdSports" rows="3" placeholder="Paste ad HTML code"></textarea>
+  <label class="admin-label">News Hub Ad Code</label><textarea class="admin-field" id="hubAdNews" rows="3" placeholder="Paste ad HTML code"></textarea>
+  <label class="admin-label">Entertainment Hub Ad Code</label><textarea class="admin-field" id="hubAdEntertainment" rows="3" placeholder="Paste ad HTML code"></textarea>
+  <label class="admin-label">Music Hub Ad Code</label><textarea class="admin-field" id="hubAdMusic" rows="3" placeholder="Paste ad HTML code"></textarea>
+  <button class="primary-btn" onclick="saveHubAds()">Save All Hub Ads</button>
+ </div>
+ <div class="admin-card"><h4>Premium Testing</h4><p class="player-note">শুধু লোকাল ডেমো পরীক্ষার জন্য। এটি পেমেন্ট যাচাই নয়।</p><button class="primary-btn" onclick="activateDemoPremium(7)">Activate Demo 7 Days</button> <button class="icon-btn" onclick="clearDemoPremium()">Clear Demo Premium</button></div>
+ <button class="icon-btn" onclick="closeAdmin()" style="width:100%">Close</button>
+</div></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* DEMO DATA: replace with streams/content you own or are licensed to distribute */
+const demoStream='https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8';
+const channels=[
+{id:0,name:'Sports 1 HD',bn:'স্পোর্টস ১ এইচডি',cat:'sports',icon:'⚽',url:demoStream},
+{id:1,name:'Sports 2',bn:'স্পোর্টস ২',cat:'sports',icon:'🏆',url:demoStream},
+{id:2,name:'Cricket Extra',bn:'ক্রিকেট এক্সট্রা',cat:'sports',icon:'🏏',url:demoStream},
+{id:3,name:'Goal TV',bn:'গোল টিভি',cat:'sports',icon:'🥅',url:demoStream},
+{id:4,name:'Euro Sports',bn:'ইউরো স্পোর্টস',cat:'sports',icon:'🥇',url:demoStream},
+{id:5,name:'Action Sports',bn:'অ্যাকশন স্পোর্টস',cat:'sports',icon:'🏁',url:demoStream},
+{id:6,name:'Sports Plus',bn:'স্পোর্টস প্লাস',cat:'sports',icon:'⚡',url:demoStream},
+{id:7,name:'World News',bn:'ওয়ার্ল্ড নিউজ',cat:'news',icon:'🌍',url:demoStream},
+{id:8,name:'News 24',bn:'নিউজ ২৪',cat:'news',icon:'📰',url:demoStream},
+{id:9,name:'Global News',bn:'গ্লোবাল নিউজ',cat:'news',icon:'📡',url:demoStream},
+{id:10,name:'World Report',bn:'ওয়ার্ল্ড রিপোর্ট',cat:'news',icon:'📻',url:demoStream},
+{id:11,name:'News Live',bn:'নিউজ লাইভ',cat:'news',icon:'📺',url:demoStream},
+{id:12,name:'Movie Box',bn:'মুভি বক্স',cat:'entertainment',icon:'🎬',url:demoStream},
+{id:13,name:'Drama Plus',bn:'ড্রামা প্লাস',cat:'entertainment',icon:'🎭',url:demoStream},
+{id:14,name:'Discovery',bn:'ডিসকভারি',cat:'entertainment',icon:'🧭',url:demoStream},
+{id:15,name:'Music Zone',bn:'মিউজিক জোন',cat:'music',icon:'🎵',url:demoStream},
+{id:16,name:'Music Live',bn:'মিউজিক লাইভ',cat:'music',icon:'🎤',url:demoStream}
+];
+const videos=[
+{id:1,title:'The Adventure Movie',bn:'অ্যাডভেঞ্চার মুভি',type:'movie',icon:'🎬',duration:'1h 45m',url:demoStream},
+{id:2,title:'Romantic Movie',bn:'রোমান্টিক মুভি',type:'movie',icon:'❤️',duration:'2h 05m',url:demoStream},
+{id:3,title:'Action Movie',bn:'অ্যাকশন মুভি',type:'movie',icon:'💥',duration:'1h 55m',url:demoStream},
+{id:4,title:'Family Drama',bn:'পারিবারিক নাটক',type:'drama',icon:'🎭',duration:'45 min',url:demoStream},
+{id:5,title:'Love Story',bn:'ভালোবাসার গল্প',type:'drama',icon:'💕',duration:'38 min',url:demoStream},
+{id:6,title:'Comedy Night',bn:'কমেডি নাইট',type:'drama',icon:'😂',duration:'42 min',url:demoStream},
+{id:7,title:'Mystery Series',bn:'রহস্য সিরিজ',type:'series',icon:'🕵️',duration:'Season 1',url:demoStream},
+{id:8,title:'Adventure Series',bn:'অ্যাডভেঞ্চার সিরিজ',type:'series',icon:'🌋',duration:'Season 1',url:demoStream},
+{id:9,title:'Science Series',bn:'বিজ্ঞান সিরিজ',type:'series',icon:'🔭',duration:'Season 2',url:demoStream},
+{id:10,title:'Detective Files',bn:'ডিটেকটিভ ফাইলস',type:'series',icon:'🔎',duration:'Season 1',url:demoStream}
+];
+const notices=[
+{title:'নতুন চ্যানেল যুক্ত হয়েছে',body:'PicStream-এ নতুন চ্যানেল ক্যাটাগরি যোগ করা হয়েছে। হোমপেজ থেকে দেখে নিন।',date:'2026-11-29'},
+{title:'PicStream-এ স্বাগতম',body:'আমাদের ডেমো প্ল্যাটফর্ম ব্যবহারের জন্য ধন্যবাদ।',date:'2026-11-28'},
+{title:'সার্ভিস আপডেট',body:'চ্যানেল স্ট্রিমের লিংক নিয়মিত আপডেট করা হতে পারে।',date:'2026-11-27'}
+];
+const messages=[
+{title:'সাপোর্ট টিম',body:'কোনো সমস্যা হলে সাপোর্ট টিমের সঙ্গে যোগাযোগ করুন।',date:'2026-11-29'},
+{title:'PicStream Team',body:'আপনার মতামত আমাদের কাছে গুরুত্বপূর্ণ।',date:'2026-11-28'}
+];
+const scheduleItems=[
+{id:0,time:'Now',type:'live',title:'Sports 1 HD',channel:0},
+{id:1,time:'Now',type:'live',title:'World News',channel:7},
+{id:2,time:'Now',type:'live',title:'Music Zone',channel:15},
+{id:3,time:'18:30',type:'upcoming',title:'Cricket Extra',channel:2},
+{id:4,time:'19:00',type:'upcoming',title:'Movie Box',channel:12},
+{id:5,time:'20:00',type:'upcoming',title:'News 24',channel:8},
+{id:6,time:'21:00',type:'upcoming',title:'Drama Plus',channel:13}
+];
+
+let lang=localStorage.getItem('ps_lang')||'bn';
+let themeMode=localStorage.getItem('ps_theme')||'device';
+let currentFont=localStorage.getItem('ps_font')||'hind';
+let hls=null,currentChannel=null,currentFilter='all',slide=0,slideTimer=null,adStep=0,pendingChannel=null,searchQuery='',scheduleFilter='live';
+let favorites=safeJSON('ps_favorites',[]);
+let currentVideoFilter='all',playerIsFloating=false;
+
+function safeJSON(key,fallback){try{return JSON.parse(localStorage.getItem(key))||fallback}catch(e){return fallback}}
+function toast(msg){const el=document.getElementById('toast');el.textContent=msg;el.style.display='block';clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>el.style.display='none',2600)}
+function closeModal(id){document.getElementById(id).classList.remove('open')}
+function channelName(ch){return lang==='bn'?ch.bn:ch.name}
+function escapeHTML(value){return String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+
+/* LANGUAGE */
+function toggleLanguage(){lang=lang==='bn'?'en':'bn';localStorage.setItem('ps_lang',lang);document.getElementById('langBtn').textContent=lang==='bn'?'EN':'বাংলা';document.getElementById('searchInput').placeholder=lang==='bn'?'⌕ চ্যানেল খুঁজুন...':'⌕ Search channels...';renderHubs();renderSchedule();renderVideos();renderFavorites();if(currentChannel)document.getElementById('nowPlayingTitle').textContent=(lang==='bn'?'এখন চলছে: ':'Now Playing: ')+channelName(currentChannel)}
+/* THEME & FONT */
+function applyTheme(){let theme=themeMode==='device'?(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'):themeMode;document.documentElement.dataset.theme=theme;const s=document.getElementById('themeSelect');if(s)s.value=themeMode}
+function changeThemeSetting(v){themeMode=v;localStorage.setItem('ps_theme',v);applyTheme()}
+function changeFont(v){currentFont=v;localStorage.setItem('ps_font',v);const fonts={hind:"'Hind Siliguri',sans-serif",outfit:"'Outfit',sans-serif",roboto:"'Roboto',sans-serif",noto:"'Noto Sans Bengali',sans-serif"};document.documentElement.style.setProperty('--font',fonts[v]||fonts.hind)}
+function openSettings(){closeModal('menuModal');document.getElementById('themeSelect').value=themeMode;document.getElementById('fontSelect').value=currentFont;document.getElementById('settingsModal').classList.add('open')}
+matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change',()=>{if(themeMode==='device')applyTheme()});
+
+/* PAGE ROUTING */
+const pageNames=['home','video','schedule','favorites','profile','packages','about'];
+function showPage(page){
+ if(!pageNames.includes(page))page='home';
+ pageNames.forEach(p=>document.getElementById(p+'Page').classList.toggle('hidden',p!==page));
+ document.querySelectorAll('.bottom-nav button').forEach((b,i)=>b.classList.toggle('active',['home','schedule','video','profile'][i]===page));
+ if(page==='schedule')renderSchedule();
+ if(page==='profile')updateProfile();
+ if(page==='packages')updateSubscription();
+ if(page==='favorites')renderFavorites();
+ if(page==='video')renderVideos();
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+function goHome(){showPage('home')}
+function openProfile(){closeModal('menuModal');showPage('profile')}
+function openMenu(){document.getElementById('menuModal').classList.add('open')}
+function menuGo(item){closeModal('menuModal');if(item==='notifications'){openNotifications();return}if(item==='settings'){openSettings();return}showPage(item)}
+
+/* SHORTCUTS */
+function shortcutAction(cat,btn){
+ document.querySelectorAll('.shortcut').forEach(x=>x.classList.remove('active'));btn.classList.add('active');
+ currentFilter=cat;searchQuery='';document.getElementById('searchInput').value='';renderHubs();
+ document.getElementById('hubPopular').scrollIntoView({behavior:'smooth',block:'start'});
+}
+function searchChannels(q){searchQuery=q;currentFilter='all';renderHubs()}
+
+/* CHANNEL HUBS */
+function makeCard(ch){
+ const card=document.createElement('article');card.className='tv-card';
+ card.innerHTML=`<div class="tv-thumb"><span class="tv-live">● LIVE</span><span class="tv-hd">HD</span><span>${ch.icon}</span></div><div class="tv-info"><div class="tv-name"></div><div class="tv-cat">${ch.cat.toUpperCase()}</div><button class="play-now">${lang==='bn'?'▶ দেখুন':'▶ Watch'}</button></div>`;
+ card.querySelector('.tv-name').textContent=channelName(ch);card.onclick=()=>playChannel(ch.id);return card;
+}
+function renderGrid(id,list){
+ const grid=document.getElementById(id);grid.innerHTML='';
+ if(!list.length){const e=document.createElement('div');e.className='empty-results';e.textContent=lang==='bn'?'কোনো চ্যানেল পাওয়া যায়নি।':'No channels found.';grid.appendChild(e);return}
+ list.forEach(ch=>grid.appendChild(makeCard(ch)));
+}
+function getFilteredChannels(){
+ let list=channels.slice();if(currentFilter!=='all')list=list.filter(c=>c.cat===currentFilter);
+ if(searchQuery.trim()){let q=searchQuery.toLowerCase().trim();list=list.filter(c=>(c.name+' '+c.bn+' '+c.cat).toLowerCase().includes(q))}
+ return list;
+}
+function renderHubs(){
+ const list=getFilteredChannels();
+ renderGrid('popularGrid',list);renderGrid('sportsGrid',list.filter(c=>c.cat==='sports'));renderGrid('newsGrid',list.filter(c=>c.cat==='news'));renderGrid('entGrid',list.filter(c=>c.cat==='entertainment'));renderGrid('musicGrid',list.filter(c=>c.cat==='music'));
+ const cats=currentFilter==='all'?['sports','news','entertainment','music']:[currentFilter];
+ document.getElementById('hubSports').style.display=cats.includes('sports')?'block':'none';
+ document.getElementById('hubNews').style.display=cats.includes('news')?'block':'none';
+ document.getElementById('hubEntertainment').style.display=cats.includes('entertainment')?'block':'none';
+ document.getElementById('hubMusic').style.display=cats.includes('music')?'block':'none';
+ document.getElementById('hubPopular').querySelector('.section-title span').textContent=searchQuery.trim()?(lang==='bn'?'সার্চ রেজাল্ট':'Search Results'):(lang==='bn'?'জনপ্রিয় চ্যানেল':'Popular Channels');
+ renderHubAds();
+}
+
+/* VIDEO HUB */
+function filterVideos(type,btn){currentVideoFilter=type;document.querySelectorAll('.video-filter button').forEach(b=>b.classList.remove('active'));btn.classList.add('active');renderVideos()}
+function renderVideos(){
+ const grid=document.getElementById('videoGrid');if(!grid)return;grid.innerHTML='';
+ const list=videos.filter(v=>currentVideoFilter==='all'||v.type===currentVideoFilter);
+ list.forEach(v=>{
+  const card=document.createElement('article');card.className='video-card';
+  const title=lang==='bn'?v.bn:v.title;
+  card.innerHTML=`<div class="video-poster">${v.icon}<small>${v.duration}</small></div><div class="video-info"><strong></strong><small>${v.type.toUpperCase()}</small></div>`;
+  card.querySelector('strong').textContent=title;card.onclick=()=>openVideoDetail(v);grid.appendChild(card);
+ });
+}
+function openVideoDetail(v){
+ document.getElementById('videoDetailTitle').textContent=lang==='bn'?v.bn:v.title;
+ const box=document.getElementById('videoDetailContent');box.innerHTML='';
+ const p=document.createElement('p');p.className='modal-text';p.textContent=(lang==='bn'?'ধরন: ':'Category: ')+v.type+' • '+v.duration;
+ const b=document.createElement('button');b.className='primary-btn';b.style.width='100%';b.style.marginTop='12px';b.textContent=lang==='bn'?'▶ ভিডিও দেখুন':'▶ Watch Video';
+ b.onclick=()=>{closeModal('videoDetailModal');startStream({name:v.title,bn:v.bn,cat:v.type,icon:v.icon,url:v.url})};
+ box.append(p,b);document.getElementById('videoDetailModal').classList.add('open');
+}
+
+/* PLAYER & PREMIUM QUALITY */
+function isPremium(){return Number(localStorage.getItem('ps_demo_expiry')||0)>Date.now()}
+function playChannel(id){
+ const ch=channels.find(c=>c.id===id);if(!ch)return;pendingChannel=id;
+ if(!isPremium()){adStep=0;showAdStep();document.getElementById('adModal').classList.add('open')}
+ else startStream(ch);
+}
+function startStream(ch){
+ closeAdModal();showPage('home');currentChannel=ch;
+ const box=document.getElementById('playerSection');box.classList.add('open','floating');playerIsFloating=true;box.classList.remove('small','large');
+ document.getElementById('nowPlayingTitle').textContent=(lang==='bn'?'এখন চলছে: ':'Now Playing: ')+channelName(ch);
+ const video=document.getElementById('videoPlayer');if(hls){hls.destroy();hls=null}
+ video.pause();video.removeAttribute('src');video.load();
+ if(window.Hls&&Hls.isSupported()){
+  hls=new Hls({capLevelToPlayerSize:true});hls.loadSource(ch.url);hls.attachMedia(video);
+  hls.on(Hls.Events.MANIFEST_PARSED,()=>{configureQuality();video.play().catch(()=>{})});
+  hls.on(Hls.Events.LEVEL_SWITCHED,()=>updateQualityNote());
+ }else if(video.canPlayType('application/vnd.apple.mpegurl')){video.src=ch.url;video.play().catch(()=>{});configureQuality()}
+ else toast('এই ব্রাউজারে HLS সমর্থিত নয়');
+ renderPlayerAds();updateQualityAccess();toast(lang==='bn'?'প্লেয়ার হোম স্ক্রিনে ভাসমান থাকবে':'Player is now floating on Home');
+}
+function updateQualityAccess(){
+ const select=document.getElementById('qualitySelect'),hint=document.getElementById('upgradeHint');
+ [...select.options].forEach(o=>{if(o.value==='720'||o.value==='1080')o.disabled=!isPremium()});
+ hint.classList.toggle('show',!isPremium());select.value='auto';
+ document.getElementById('qualityNote').textContent=isPremium()?'প্রিমিয়াম: উপলব্ধ সর্বোচ্চ কোয়ালিটি':'ফ্রি: সর্বোচ্চ 480p';
+}
+function configureQuality(){
+ if(!hls||!hls.levels?.length)return;
+ const select=document.getElementById('qualitySelect');
+ const premium=isPremium();
+ [...select.options].forEach(o=>{if(o.value==='720'||o.value==='1080')o.disabled=!premium});
+ // Free accounts are capped at 480p. If the stream has no 480p-or-lower level,
+ // the player uses its lowest available level instead.
+ if(!premium){
+  const allowed=hls.levels.map((l,i)=>({l,i})).filter(x=>(x.l.height||0)<=480);
+  if(allowed.length)hls.autoLevelCapping=allowed[allowed.length-1].i;
+  else hls.autoLevelCapping=0;
+  hls.currentLevel=-1;
+ }else{hls.autoLevelCapping=-1;hls.currentLevel=-1}
+ updateQualityNote();
+}
+function changeQuality(value){
+ if(!hls||!hls.levels?.length){toast('এই স্ট্রিমে আলাদা রেজুলেশন নির্বাচন পাওয়া যায়নি');return}
+ if(!isPremium()&&(value==='720'||value==='1080')){document.getElementById('qualitySelect').value='480';toast('HD দেখতে প্রিমিয়াম আপগ্রেড করুন');return}
+ const levels=hls.levels.map((l,i)=>({height:l.height||0,index:i})).sort((a,b)=>a.height-b.height);
+ if(value==='auto'){
+  hls.currentLevel=-1;hls.loadLevel=-1;configureQuality();
+ }else{
+  let target=Number(value);
+  let available=levels.filter(x=>x.height<=target);
+  if(!isPremium())available=available.filter(x=>x.height<=480);
+  const chosen=available.length?available[available.length-1]:levels[0];
+  hls.autoLevelCapping=-1;hls.currentLevel=chosen.index;hls.loadLevel=chosen.index;
+  if(!isPremium())hls.autoLevelCapping=chosen.index;
+ }
+ updateQualityNote();
+}
+function updateQualityNote(){
+ if(!hls||!hls.levels?.length)return;
+ const level=hls.currentLevel>=0?hls.levels[hls.currentLevel]:null;
+ const height=level?.height||0;
+ document.getElementById('qualityNote').textContent=height?(height+'p চলছে'):(isPremium()?'Auto Quality':'Free • সর্বোচ্চ 480p');
+}
+function resizePlayer(size){
+ const box=document.getElementById('playerSection');box.classList.remove('small','large');
+ if(size==='small')box.classList.add('small');if(size==='large')box.classList.add('large');
+}
+function toggleFloating(){
+ const box=document.getElementById('playerSection');playerIsFloating=!playerIsFloating;
+ box.classList.toggle('floating',playerIsFloating);
+ if(!playerIsFloating){box.classList.remove('small','large');box.scrollIntoView({behavior:'smooth',block:'center'})}
+}
+function closePlayer(){
+ const video=document.getElementById('videoPlayer');video.pause();if(hls){hls.destroy();hls=null}
+ video.removeAttribute('src');video.load();
+ const box=document.getElementById('playerSection');box.classList.remove('open','floating','small','large');
+ currentChannel=null;playerIsFloating=false;
+}
+function enablePlayerDrag(){
+ const handle=document.getElementById('playerDragHandle'),box=document.getElementById('playerSection');let sx=0,sy=0,left=0,top=0,drag=false;
+ handle.addEventListener('pointerdown',e=>{
+  if(!box.classList.contains('floating')||e.target.closest('button'))return;
+  drag=true;const r=box.getBoundingClientRect();sx=e.clientX;sy=e.clientY;left=r.left;top=r.top;handle.setPointerCapture(e.pointerId);
+ });
+ handle.addEventListener('pointermove',e=>{
+  if(!drag)return;
+  const dx=e.clientX-sx,dy=e.clientY-sy;
+  box.style.left=Math.max(0,Math.min(innerWidth-box.offsetWidth,left+dx))+'px';
+  box.style.top=Math.max(0,Math.min(innerHeight-box.offsetHeight,top+dy))+'px';
+  box.style.right='auto';box.style.bottom='auto';
+ });
+ handle.addEventListener('pointerup',()=>drag=false);
+ handle.addEventListener('pointercancel',()=>drag=false);
+}
+
+/* DEMO AD UNLOCK */
+function showAdStep(){
+ document.getElementById('adStepText').textContent=lang==='bn'?`বিজ্ঞাপন ${adStep+1} / ৩`:`Advertisement ${adStep+1} / 3`;
+ document.getElementById('adProgress').style.width=(adStep/3*100)+'%';
+ document.getElementById('adContent').innerHTML=`<div><strong>PicStream Sponsor ${adStep+1}</strong><p>ডেমো বিজ্ঞাপন কনটেন্ট</p></div>`;
+ document.getElementById('nextAdBtn').textContent=adStep===2?'আনলক করুন':'পরবর্তী বিজ্ঞাপন';
+}
+function completeAdStep(){
+ adStep++;if(adStep<3){showAdStep();return}
+ const ch=channels.find(c=>c.id===pendingChannel);closeAdModal();toast('ডেমো আনলক সম্পন্ন');if(ch)startStream(ch);
+}
+function closeAdModal(){closeModal('adModal')}
+
+/* SCHEDULE & FAVORITES */
+function setScheduleFilter(filter,btn){scheduleFilter=filter;document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));btn.classList.add('active');renderSchedule()}
+function renderSchedule(){
+ const list=document.getElementById('scheduleList');if(!list)return;list.innerHTML='';
+ const filtered=scheduleItems.filter(i=>scheduleFilter==='favorite'?favorites.includes(i.channel):i.type===scheduleFilter);
+ document.getElementById('scheduleDate').textContent=new Date().toLocaleDateString(lang==='bn'?'bn-BD':'en-US');
+ if(!filtered.length){const e=document.createElement('div');e.className='empty-results';e.textContent='এই ফিল্টারে কোনো সময়সূচি পাওয়া যায়নি।';list.appendChild(e);return}
+ filtered.forEach(item=>{
+  const ch=channels.find(c=>c.id===item.channel);if(!ch)return;
+  const row=document.createElement('div');row.className='schedule-item';
+  const icon=document.createElement('div');icon.className='schedule-icon';icon.textContent=ch.icon;
+  const info=document.createElement('div');info.className='schedule-info';
+  const name=document.createElement('strong');name.textContent=channelName(ch);
+  const sub=document.createElement('small');sub.textContent=ch.cat.toUpperCase();
+  const status=document.createElement('div');status.className='schedule-status';status.textContent=item.type==='live'?'এখন লাইভ':'আসছে';
+  info.append(name,sub,status);
+  const time=document.createElement('div');time.className='schedule-time';time.textContent=item.time;
+  const fav=document.createElement('button');fav.className='fav-btn'+(favorites.includes(ch.id)?' active':'');fav.textContent=favorites.includes(ch.id)?'♥':'♡';
+  fav.onclick=()=>toggleFavorite(ch.id);
+  row.append(icon,info,time,fav);row.onclick=e=>{if(e.target!==fav){if(item.type==='live')playChannel(ch.id);else toast('অনুষ্ঠানটি এখনো শুরু হয়নি')}};
+  list.appendChild(row);
+ });
+}
+function toggleFavorite(id){favorites=favorites.includes(id)?favorites.filter(x=>x!==id):[...favorites,id];localStorage.setItem('ps_favorites',JSON.stringify(favorites));renderSchedule();renderFavorites()}
+function renderFavorites(){const grid=document.getElementById('favoritesGrid');if(!grid)return;renderGrid('favoritesGrid',channels.filter(c=>favorites.includes(c.id)))}
+
+/* NOTIFICATIONS */
+function openNotifications(){closeModal('menuModal');document.getElementById('notificationModal').classList.add('open');switchInbox('notice',document.getElementById('noticeTab'))}
+function switchInbox(type,btn){
+ document.querySelectorAll('.modal-tab').forEach(b=>b.classList.remove('active'));btn.classList.add('active');
+ document.getElementById('inboxDetail').classList.add('hidden');document.getElementById('inboxList').classList.remove('hidden');
+ const list=document.getElementById('inboxList');list.innerHTML='';
+ (type==='notice'?notices:messages).forEach(item=>{
+  const b=document.createElement('button');b.className='notice-item';
+  const h=document.createElement('strong');h.textContent=item.title;
+  const s=document.createElement('small');s.textContent=item.date;
+  const p=document.createElement('p');p.textContent=item.body;b.append(h,s,p);
+  b.onclick=()=>openInboxDetail(item);list.appendChild(b);
+ });
+}
+function openInboxDetail(item){
+ document.getElementById('inboxList').classList.add('hidden');document.getElementById('inboxDetail').classList.remove('hidden');
+ const box=document.getElementById('inboxDetailContent');box.innerHTML='';
+ const h=document.createElement('h3');h.textContent=item.title;
+ const d=document.createElement('small');d.textContent=item.date;
+ const p=document.createElement('p');p.style.marginTop='10px';p.textContent=item.body;box.append(h,d,p);
+}
+function backToInbox(){document.getElementById('inboxDetail').classList.add('hidden');document.getElementById('inboxList').classList.remove('hidden')}
+
+/* PROFILE */
+function openProfileDetail(type){
+ const title=document.getElementById('profileDetailTitle'),content=document.getElementById('profileDetailContent');content.innerHTML='';
+ if(type==='personal'){
+  title.textContent='ব্যক্তিগত তথ্য';
+  content.innerHTML=`<label class="admin-label">Name</label><input class="admin-field" id="editUserName" value="${escapeHTML(localStorage.getItem('ps_name')||'PicStream User')}"><label class="admin-label">Email</label><input class="admin-field" id="editUserEmail" type="email" value="${escapeHTML(localStorage.getItem('ps_email')||'guest@picstream.com')}"><button class="primary-btn" onclick="savePersonalInfo()">Save Information</button>`;
+ }else if(type==='balance'){title.textContent='আমার ব্যালেন্স';content.textContent='বর্তমান ডেমো ব্যালেন্স: ৳ '+(localStorage.getItem('ps_balance')||'0.00')}
+ else{title.textContent='রেফার করুন';content.innerHTML=`<p>তোমার রেফারেল কোড</p><p style="font-weight:800;margin:12px 0">PICSTREAM2026</p><button class="primary-btn" onclick="copyReferral()">কপি করুন</button>`}
+ document.getElementById('profileDetailModal').classList.add('open');
+}
+function savePersonalInfo(){
+ const name=document.getElementById('editUserName').value.trim(),email=document.getElementById('editUserEmail').value.trim();
+ if(!name||!email){toast('নাম ও ইমেইল লিখুন');return}
+ localStorage.setItem('ps_name',name);localStorage.setItem('ps_email',email);updateProfile();closeModal('profileDetailModal');toast('প্রোফাইল আপডেট হয়েছে');
+}
+function updateProfile(){
+ document.getElementById('profileName').textContent=localStorage.getItem('ps_name')||'PicStream User';
+ document.getElementById('profileEmail').textContent=localStorage.getItem('ps_email')||'guest@picstream.com';
+ document.getElementById('userBalance').textContent=localStorage.getItem('ps_balance')||'0.00';
+}
+function copyReferral(){const code='PICSTREAM2026';if(navigator.clipboard?.writeText)navigator.clipboard.writeText(code).then(()=>toast('কপি হয়েছে'));else toast(code)}
+function logoutUser(){localStorage.removeItem('ps_name');localStorage.removeItem('ps_email');updateProfile();showPage('home');toast('ডেমো অ্যাকাউন্ট থেকে লগ আউট করা হয়েছে')}
+
+/* PREMIUM */
+function buyPackage(plan,price){toast('পেমেন্ট গেটওয়ে সংযুক্ত করতে হবে। পেমেন্ট যাচাই ছাড়া প্রিমিয়াম চালু হবে না।')}
+function updateSubscription(){document.getElementById('subscriptionStatus').textContent=isPremium()?'Demo Premium Active':'Free User'}
+function activateDemoPremium(days){localStorage.setItem('ps_demo_expiry',Date.now()+days*86400000);updateSubscription();updateQualityAccess();toast('Demo premium activated')}
+function clearDemoPremium(){localStorage.removeItem('ps_demo_expiry');updateSubscription();updateQualityAccess();toast('Demo premium cleared')}
+
+/* ADMIN */
+function openAdmin(){
+ const pass=prompt('Demo Admin Password (default: 1234)');if(pass!=='1234'){toast('Access denied');return}
+ document.getElementById('adminModal').classList.add('open');
+ const a=safeJSON('ps_ads',{});
+ ['top','bottom'].forEach(pos=>{document.getElementById(pos+'AdImage').value=a[pos]?.image||'';document.getElementById(pos+'AdLink').value=a[pos]?.link||''});
+ const hub=safeJSON('ps_hub_ads',{});
+ ['Popular','Sports','News','Entertainment','Music'].forEach(k=>{document.getElementById('hubAd'+k).value=hub[k.toLowerCase()]||''});
+}
+function closeAdmin(){closeModal('adminModal')}
+function saveAdSlot(pos){
+ const image=document.getElementById(pos+'AdImage').value.trim(),link=document.getElementById(pos+'AdLink').value.trim();
+ const a=safeJSON('ps_ads',{});a[pos]={image,link};localStorage.setItem('ps_ads',JSON.stringify(a));renderPlayerAds();toast('Advertisement saved');
+}
+function renderOnePlayerAd(pos){
+ const el=document.getElementById(pos==='top'?'playerTopAd':'playerBottomAd'),a=safeJSON('ps_ads',{}),v=a[pos]||{};el.innerHTML='';
+ if(v.image){
+  const img=document.createElement('img');img.src=v.image;img.alt='Advertisement';img.onerror=()=>{el.innerHTML='<span class="ad-placeholder">Advertisement unavailable</span>'};
+  if(v.link){const link=document.createElement('a');link.href=v.link;link.target='_blank';link.rel='noopener noreferrer';link.appendChild(img);el.appendChild(link)}else el.appendChild(img);
+ }else el.innerHTML='<span class="ad-placeholder">Advertisement Space</span>';
+}
+function renderPlayerAds(){renderOnePlayerAd('top');renderOnePlayerAd('bottom')}
+function saveHubAds(){
+ const data={};['Popular','Sports','News','Entertainment','Music'].forEach(k=>data[k.toLowerCase()]=document.getElementById('hubAd'+k).value.trim());
+ localStorage.setItem('ps_hub_ads',JSON.stringify(data));renderHubAds();toast('Hub advertisements saved');
+}
+function renderHubAds(){
+ const data=safeJSON('ps_hub_ads',{});
+ const ids={popular:'adPopular',sports:'adSports',news:'adNews',entertainment:'adEntertainment',music:'adMusic'};
+ Object.keys(ids).forEach(k=>{
+  const el=document.getElementById(ids[k]),code=(data[k]||'').trim();
+  el.innerHTML='';el.classList.toggle('active',!!code);
+  if(code)el.innerHTML=code;
+ });
+}
+
+/* HERO SLIDER */
+function initHero(){
+ const track=document.getElementById('heroTrack'),slides=[...track.children],dots=document.getElementById('heroDots');
+ slides.forEach((_,i)=>{const b=document.createElement('button');b.className='hero-dot'+(i===0?' active':'');b.setAttribute('aria-label','Slide '+(i+1));b.onclick=e=>{e.stopPropagation();goSlide(i)};dots.appendChild(b)});
+ function update(){track.style.transform=`translateX(-${slide*100}%)`;[...dots.children].forEach((d,i)=>d.classList.toggle('active',i===slide))}
+ window.goSlide=i=>{slide=(i+slides.length)%slides.length;update();restart()};
+ function next(){slide=(slide+1)%slides.length;update()}
+ function restart(){clearInterval(slideTimer);slideTimer=setInterval(next,4500)}
+ let startX=0,dragging=false;const hero=document.getElementById('hero');
+ hero.addEventListener('pointerdown',e=>{if(e.target.closest('.hero-search-wrap')||e.target.closest('.hero-dots'))return;startX=e.clientX;dragging=true});
+ hero.addEventListener('pointerup',e=>{if(!dragging)return;const dx=e.clientX-startX;if(Math.abs(dx)>45)goSlide(slide+(dx<0?1:-1));dragging=false});
+ hero.addEventListener('pointercancel',()=>dragging=false);restart();update();
+}
+
+/* INIT */
+renderHubs();renderVideos();renderSchedule();renderFavorites();applyTheme();changeFont(currentFont);initHero();renderPlayerAds();renderHubAds();updateProfile();updateSubscription();enablePlayerDrag();
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){document.querySelectorAll('.modal.open').forEach(m=>m.classList.remove('open'))}});
+</script>
+</body>
+</html>
